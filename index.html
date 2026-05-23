@@ -1,0 +1,830 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSS Code Encyclopedia</title>
+
+<style>
+:root{
+--bg:#020617;
+--card:#0f172a;
+--card2:#111827;
+--text:#e2e8f0;
+--muted:#94a3b8;
+--accent:#38bdf8;
+--accent2:#0ea5e9;
+--success:#22c55e;
+--border:rgba(148,163,184,.12);
+--shadow:0 0 30px rgba(56,189,248,.28);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f172a,#111827);
+color:var(--text);
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+min-height:100vh;
+overflow-x:hidden;
+overflow-y:scroll;
+}
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--accent);
+border-radius:999px;
+}
+
+.app{
+display:flex;
+width:100%;
+min-height:100vh;
+align-items:flex-start;
+overflow:visible;
+}
+
+.sidebar{
+align-self:flex-start;
+width:290px;
+position:sticky;
+top:0;
+height:100vh;
+overflow-y:auto;
+padding:20px;
+background:rgba(15,23,42,.96);
+backdrop-filter:blur(14px);
+border-right:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+padding-bottom:20px;
+margin-bottom:20px;
+border-bottom:1px solid var(--border);
+}
+
+.logo img{
+width:42px;
+filter:drop-shadow(0 0 10px rgba(56,189,248,.55));
+}
+
+.logo h1{
+font-size:21px;
+}
+
+.sidebar-section{
+margin-bottom:22px;
+}
+
+.sidebar-title{
+font-size:14px;
+font-weight:700;
+color:var(--accent);
+margin-bottom:10px;
+letter-spacing:.5px;
+}
+
+.nav-list{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:7px;
+}
+
+.nav-item{
+padding:11px 13px;
+border-radius:14px;
+background:rgba(255,255,255,.03);
+font-size:13px;
+transition:.3s ease;
+cursor:pointer;
+border:1px solid transparent;
+}
+
+.nav-item:hover{
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:#001018;
+transform:translateX(4px);
+box-shadow:var(--shadow);
+}
+
+.main{
+flex:1;
+display:block;
+width:100%;
+min-height:100vh;
+overflow:visible;
+}
+
+.header{
+position:sticky;
+top:0;
+z-index:50;
+padding:18px 22px;
+display:flex;
+align-items:center;
+gap:10px;
+background:rgba(2,6,23,.82);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--border);
+}
+
+.search-wrap{
+flex:1;
+}
+
+#search{
+width:100%;
+padding:15px 18px;
+border-radius:16px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.04);
+color:white;
+font-size:15px;
+transition:.35s ease;
+}
+
+#search:focus{
+outline:none;
+box-shadow:var(--shadow);
+transform:translateY(-1px);
+border-color:rgba(56,189,248,.4);
+}
+
+.top-btn{
+padding:12px 14px;
+font-size:13px;
+font-weight:700;
+white-space:nowrap;
+border-radius:14px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:#001018;
+cursor:pointer;
+transition:.35s ease;
+user-select:none;
+}
+
+.top-btn:hover{
+transform:translateY(-2px) scale(1.02);
+box-shadow:var(--shadow);
+}
+
+.content{
+padding:24px;
+width:100%;
+height:auto;
+overflow:visible;
+}
+
+#categoryBar{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:24px;
+}
+
+.filter{
+padding:11px 16px;
+border-radius:14px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--border);
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+transition:.3s ease;
+}
+
+.filter:hover,
+.filter.active{
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:#001018;
+transform:translateY(-2px);
+box-shadow:var(--shadow);
+}
+
+.grid{
+display:grid;
+width:100%;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:18px;
+}
+
+.card{
+background:linear-gradient(135deg,rgba(17,24,39,.96),rgba(15,23,42,.96));
+padding:20px;
+border-radius:24px;
+position:relative;
+overflow:hidden;
+transition:.4s ease;
+border:1px solid var(--border);
+cursor:pointer;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(56,189,248,.13),transparent,transparent);
+opacity:0;
+transition:.4s ease;
+}
+
+.card:hover::before{
+opacity:1;
+}
+
+.card:hover{
+transform:translateY(-7px);
+box-shadow:0 0 35px rgba(56,189,248,.22);
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:12px;
+position:relative;
+z-index:2;
+}
+
+.card p{
+font-size:14px;
+line-height:1.75;
+color:#cbd5e1;
+position:relative;
+z-index:2;
+}
+
+.tag{
+display:inline-block;
+margin-top:14px;
+padding:6px 10px;
+border-radius:999px;
+background:rgba(56,189,248,.12);
+color:var(--accent);
+font-size:12px;
+font-weight:700;
+position:relative;
+z-index:2;
+}
+
+.modal{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:rgba(0,0,0,.72);
+backdrop-filter:blur(14px);
+z-index:1000;
+}
+
+.modal-content{
+width:100%;
+max-width:980px;
+max-height:92vh;
+overflow-y:auto;
+padding:28px;
+border-radius:28px;
+background:linear-gradient(135deg,#111827,#020617);
+border:1px solid var(--border);
+animation:popup .35s ease;
+}
+
+@keyframes popup{
+from{transform:scale(.9);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+.close-btn{
+float:right;
+font-size:28px;
+cursor:pointer;
+transition:.3s ease;
+}
+
+.close-btn:hover{
+transform:rotate(90deg);
+color:var(--accent);
+}
+
+.modal-title{
+font-size:34px;
+margin-bottom:12px;
+}
+
+.modal-desc{
+line-height:1.85;
+font-size:15px;
+color:#cbd5e1;
+margin-bottom:22px;
+}
+
+.code-block,
+.info-box{
+background:#020617;
+padding:20px;
+border-radius:22px;
+margin-bottom:18px;
+border:1px solid var(--border);
+position:relative;
+}
+
+.code-title,
+.info-title{
+font-size:14px;
+font-weight:700;
+margin-bottom:12px;
+color:var(--accent);
+}
+
+.copy-btn{
+position:absolute;
+top:14px;
+right:14px;
+padding:10px 14px;
+border:none;
+border-radius:12px;
+font-weight:700;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+cursor:pointer;
+transition:.3s ease;
+}
+
+.copy-btn:hover{
+transform:scale(1.05);
+box-shadow:var(--shadow);
+}
+
+pre{
+white-space:pre-wrap;
+line-height:1.8;
+font-size:14px;
+}
+
+.selector{color:#38bdf8;}
+.property{color:#f472b6;}
+.value{color:#22c55e;}
+.bracket{color:#fde047;}
+.comment{color:#64748b;}
+
+.road-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:18px;
+margin-top:20px;
+}
+
+.road-card{
+padding:20px;
+margin-bottom:18px;
+border-radius:22px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--border);
+}
+
+.road-card h3{
+margin-bottom:12px;
+color:var(--accent);
+}
+
+.road-card ul{
+padding-left:20px;
+line-height:1.9;
+color:#cbd5e1;
+}
+
+.toast{
+position:fixed;
+bottom:24px;
+right:24px;
+padding:16px 20px;
+border-radius:18px;
+background:linear-gradient(135deg,var(--success),#16a34a);
+font-weight:700;
+transform:translateY(120px);
+opacity:0;
+transition:.4s ease;
+z-index:9999;
+}
+
+.toast.show{
+transform:translateY(0);
+opacity:1;
+}
+
+@media(max-width:950px){
+.sidebar{
+display:none;
+}
+
+.header{
+flex-wrap:wrap;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732190.png">
+<h1>CSS Code Encyclopedia</h1>
+</div>
+<div id="sidebar"></div>
+</aside>
+
+<main class="main">
+
+<header class="header">
+<div class="search-wrap">
+<input id="search" placeholder="Search CSS properties, selectors, functions, layouts...">
+</div>
+<div class="top-btn" id="challengeBtn">⚡ CSS Challenge</div>
+<div class="top-btn" id="roadmapBtn">🛣 CSS Roadmap</div>
+</header>
+
+<section class="content">
+<div id="categoryBar"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+</main>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast">Done</div>
+
+<script>
+const grid=document.getElementById('grid');
+const sidebar=document.getElementById('sidebar');
+const categoryBar=document.getElementById('categoryBar');
+const search=document.getElementById('search');
+const modal=document.getElementById('modal');
+const modalContent=document.getElementById('modalContent');
+const toast=document.getElementById('toast');
+
+const cssDatabase={
+"Layout":[
+"display:block","display:inline","display:flex","display:grid","display:none","display:inline-flex","display:inline-grid","position:relative","position:absolute","position:fixed","position:sticky","overflow:hidden","overflow:auto","overflow:scroll","box-sizing:border-box","float:left","clear:both","z-index","inset","visibility:hidden","aspect-ratio","object-fit:cover","object-position:center","resize:both","contain:layout"
+],
+"Flexbox":[
+"flex-direction","flex-wrap","flex-grow","flex-shrink","flex-basis","justify-content:center","justify-content:space-between","justify-content:space-around","align-items:center","align-content:center","place-items:center","place-content:center","order","gap","row-gap","column-gap","align-self","place-self","flex-flow","justify-self"
+],
+"Grid":[
+"grid-template-columns","grid-template-rows","grid-template-areas","grid-column","grid-row","grid-area","auto-fit","auto-fill","minmax()","subgrid","place-content","place-items","place-self","grid-auto-flow","grid-auto-columns","grid-auto-rows","repeat()","fr unit","justify-items","align-items"
+],
+"Typography":[
+"font-size","font-family","font-weight","font-style","font-variant","font-stretch","line-height","letter-spacing","word-spacing","text-align","text-transform","text-decoration","text-shadow","white-space","overflow-wrap","text-overflow","direction","writing-mode","vertical-align","list-style","quotes","font-kerning","tab-size","text-indent","text-rendering"
+],
+"Colors & Background":[
+"background-color","background-image","background-size","background-position","background-repeat","linear-gradient()","radial-gradient()","conic-gradient()","mix-blend-mode","opacity","filter:blur()","filter:brightness()","backdrop-filter","clip-path","mask-image","isolation","box-shadow","border-color","accent-color","caret-color"
+],
+"Animation":[
+"transition","transition-delay","transition-duration","transition-property","animation","animation-delay","animation-duration","animation-fill-mode","animation-iteration-count","animation-timing-function","transform:scale()","transform:rotate()","transform:translate()","transform:skew()","perspective","transform-style","rotateX()","rotateY()","translate3d()","keyframes"
+],
+"Responsive Design":[
+"@media","container queries","clamp()","min()","max()","vw units","vh units","vmin","vmax","rem units","em units","ch units","responsive typography","responsive grid","responsive flexbox","mobile first design","desktop first design","object-fit","aspect-ratio","calc()"
+],
+"Selectors":[
+"universal selector (*)","class selector","id selector",":hover",":focus",":active",":checked",":disabled",":nth-child()",":nth-of-type()",":not()",":is()",":where()","::before","::after","::selection","attribute selector","adjacent sibling selector","child selector","descendant selector"
+],
+"Functions":[
+"calc()","var()","rgb()","rgba()","hsl()","hsla()","url()","attr()","blur()","brightness()","contrast()","drop-shadow()","scale()","rotate()","translate()","repeat()","minmax()","clamp()","matrix()","perspective()"
+]
+};
+
+const topicTemplates=[
+"Core Syntax",
+"Responsive Example",
+"Modern UI Example",
+"Production Layout",
+"Animation Example",
+"Accessibility Example"
+];
+
+const topics=[];
+
+Object.entries(cssDatabase).forEach(([category,items])=>{
+items.forEach(item=>{
+const clean=item.replace(/[()]/g,'');
+
+const detailedDescription=`${item} is a modern CSS feature used for responsive layouts, interactive UI systems, animations, accessibility improvements, and scalable frontend development. It helps developers build cleaner, faster, and more professional web interfaces across mobile and desktop devices.`;
+
+const examples=[
+`.demo{
+  ${clean.includes(':') ? clean+';' : clean+':value;'}
+}`,
+`.card{
+  ${clean.includes(':') ? clean+';' : clean+':inherit;'}
+}`,
+`.layout{
+  ${clean.includes(':') ? clean+';' : clean+':auto;'}
+}`,
+`.ui{
+  ${clean.includes(':') ? clean+';' : clean+':unset;'}
+}`,
+`.responsive{
+  ${clean.includes(':') ? clean+';' : clean+':initial;'}
+}`,
+`.advanced{
+  ${clean.includes(':') ? clean+';' : clean+':revert;'}
+}`
+];
+
+for(let i=0;i<topicTemplates.length;i++){
+topics.push({
+name:`${item} — ${topicTemplates[i]}`,
+base:item,
+category,
+description:detailedDescription,
+example:examples[i],
+difficulty:["Beginner","Beginner","Intermediate","Intermediate","Advanced","Advanced"][i],
+usage:"Widely used in responsive layouts, production dashboards, UI systems, and modern frontend interfaces."
+});
+}
+});
+});
+
+let currentCategory='All';
+
+function renderSidebar(){
+sidebar.innerHTML='';
+
+Object.entries(cssDatabase).forEach(([category,items])=>{
+const section=document.createElement('div');
+section.className='sidebar-section';
+
+const title=document.createElement('div');
+title.className='sidebar-title';
+title.innerText=category;
+section.appendChild(title);
+
+const ul=document.createElement('ul');
+ul.className='nav-list';
+
+items.slice(0,20).forEach(item=>{
+const li=document.createElement('li');
+li.className='nav-item';
+li.innerText=item;
+li.onclick=()=>openTopic(item);
+ul.appendChild(li);
+});
+
+section.appendChild(ul);
+sidebar.appendChild(section);
+});
+}
+
+function renderCategories(){
+categoryBar.innerHTML='';
+
+const all=document.createElement('div');
+all.className=`filter ${currentCategory==='All'?'active':''}`;
+all.innerText='All';
+all.onclick=()=>{
+currentCategory='All';
+renderCategories();
+render();
+};
+categoryBar.appendChild(all);
+
+Object.keys(cssDatabase).forEach(cat=>{
+const btn=document.createElement('div');
+btn.className=`filter ${currentCategory===cat?'active':''}`;
+btn.innerText=cat;
+btn.onclick=()=>{
+currentCategory=cat;
+renderCategories();
+render();
+};
+categoryBar.appendChild(btn);
+});
+}
+
+function render(){
+grid.innerHTML='';
+const value=search.value.toLowerCase();
+
+const filtered=topics.filter(topic=>{
+const matchSearch=topic.name.toLowerCase().includes(value) || topic.base.toLowerCase().includes(value);
+const matchCategory=currentCategory==='All' || topic.category===currentCategory;
+return matchSearch && matchCategory;
+});
+
+filtered.forEach(topic=>{
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML=`
+<h3>${topic.name}</h3>
+<p>${topic.description.slice(0,140)}...</p>
+<div class="tag">${topic.category}</div>
+`;
+card.onclick=()=>openTopic(topic.base);
+grid.appendChild(card);
+});
+}
+
+function syntaxHighlight(code){
+return code
+.replace(/(\.[a-zA-Z0-9-_]+)/g,'<span class="selector">$1</span>')
+.replace(/([a-z-]+)(:)/g,'<span class="property">$1</span>$2')
+.replace(/(value|inherit|initial|unset|revert|auto)/g,'<span class="value">$1</span>')
+.replace(/[{}]/g,m=>`<span class="bracket">${m}</span>`)
+.replace(/\/\*([^*]+)\*\//g,'<span class="comment">/*$1*/</span>');
+}
+
+function openTopic(name){
+const topic=topics.find(t=>t.base===name);
+if(!topic) return;
+
+const related=topics.filter(t=>t.base===name).slice(0,6);
+
+modal.style.display='flex';
+
+modalContent.innerHTML=`
+<div class="close-btn" onclick="modal.style.display='none'">✖</div>
+<h2 class="modal-title">${topic.base}</h2>
+<p class="modal-desc">${topic.description}</p>
+
+<div class="info-box">
+<div class="info-title">Difficulty Level</div>
+<p>${topic.difficulty}</p>
+</div>
+
+<div class="info-box">
+<div class="info-title">Modern Usage</div>
+<p>${topic.usage}</p>
+</div>
+
+${related.map((item,index)=>`
+<div class="code-block">
+<div class="code-title">Example ${index+1}</div>
+<button class="copy-btn" onclick="copyCode(\`${item.example}\`)">Copy</button>
+<pre>${syntaxHighlight(item.example)}</pre>
+</div>
+`).join('')}
+`;
+}
+
+function copyCode(text){
+navigator.clipboard.writeText(text);
+showToast('✅ Code copied successfully');
+}
+
+function showToast(message){
+toast.innerText=message;
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+const challenges=[
+{
+name:'Build Responsive Dashboard',
+level:'Intermediate',
+desc:'Create a responsive admin dashboard using CSS Grid and Flexbox.',
+hints:['Use grid-template-columns','Use responsive media queries','Use gap for spacing'],
+bonus:'Add animated sidebar transitions'
+},
+{
+name:'Create Glassmorphism Card',
+level:'Beginner',
+desc:'Build a frosted glass UI card using backdrop-filter and gradients.',
+hints:['Use backdrop-filter blur','Use transparent backgrounds','Use subtle borders'],
+bonus:'Add hover glow animation'
+},
+{
+name:'3D Rotating Cube',
+level:'Advanced',
+desc:'Create a rotating 3D cube using transforms and perspective.',
+hints:['Use preserve-3d','Use rotateX and rotateY','Use perspective'],
+bonus:'Pause animation on hover'
+}
+];
+
+function openChallenge(){
+const challenge=challenges[Math.floor(Math.random()*challenges.length)];
+
+modal.style.display='flex';
+modalContent.innerHTML=`
+<div class="close-btn" onclick="modal.style.display='none'">✖</div>
+<h2 class="modal-title">⚡ ${challenge.name}</h2>
+<p class="modal-desc">${challenge.desc}</p>
+
+<div class="road-card">
+<h3>Difficulty</h3>
+<p>${challenge.level}</p>
+</div>
+
+<div class="road-card">
+<h3>Hints</h3>
+<ul>
+${challenge.hints.map(h=>`<li>${h}</li>`).join('')}
+</ul>
+</div>
+
+<div class="road-card">
+<h3>Bonus Challenge</h3>
+<p>${challenge.bonus}</p>
+</div>
+`;
+}
+
+function openRoadmap(){
+modal.style.display='flex';
+modalContent.innerHTML=`
+<div class="close-btn" onclick="modal.style.display='none'">✖</div>
+<h2 class="modal-title">🛣 CSS Roadmap</h2>
+<p class="modal-desc">A beginner-friendly roadmap for becoming excellent at CSS and frontend UI development.</p>
+
+<div class="road-grid">
+<div class="road-card">
+<h3>1 Year Roadmap</h3>
+<ul>
+<li>Learn HTML structure</li>
+<li>Master colors and spacing</li>
+<li>Practice Flexbox layouts</li>
+<li>Learn CSS Grid systems</li>
+<li>Build responsive websites</li>
+<li>Create animations</li>
+<li>Upload projects to GitHub</li>
+<li>Learn semantic HTML structure</li>
+<li>Practice building landing pages daily</li>
+<li>Understand browser developer tools</li>
+</ul>
+</div>
+
+<div class="road-card">
+<h3>2 Year Roadmap</h3>
+<ul>
+<li>Learn advanced responsive design</li>
+<li>Master animations and transforms</li>
+<li>Learn accessibility</li>
+<li>Use Tailwind CSS</li>
+<li>Create UI systems</li>
+<li>Build real-world dashboards</li>
+<li>Optimize CSS performance</li>
+</ul>
+</div>
+
+<div class="road-card">
+<h3>3 Year Roadmap</h3>
+<ul>
+<li>Build frontend frameworks</li>
+<li>Create design systems</li>
+<li>Contribute to open source</li>
+<li>Master component architecture</li>
+<li>Learn rendering optimization</li>
+<li>Become frontend specialist</li>
+<li>Teach and mentor developers</li>
+<li>Build complete frontend portfolios</li>
+<li>Learn frontend architecture patterns</li>
+<li>Create reusable UI component libraries</li>
+</ul>
+</div>
+</div>
+`;
+}
+
+window.onclick=e=>{
+if(e.target===modal){
+modal.style.display='none';
+}
+};
+
+search.oninput=render;
+document.getElementById('challengeBtn').onclick=openChallenge;
+document.getElementById('roadmapBtn').onclick=openRoadmap;
+
+setInterval(()=>{
+showToast('⚡ New CSS challenge available');
+},300000);
+
+renderSidebar();
+renderCategories();
+render();
+</script>
+</body>
+</html>
